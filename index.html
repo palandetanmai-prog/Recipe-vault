@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recipe Vault</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+        }
+
+        .container {
+            width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input, textarea {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+        }
+
+        .recipe {
+            border: 1px solid #ddd;
+            margin-top: 10px;
+            padding: 10px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🍽 Recipe Vault</h1>
+
+    <input type="text" id="name" placeholder="Recipe Name">
+
+    <textarea id="ingredients" placeholder="Ingredients"></textarea>
+
+    <textarea id="instructions" placeholder="Instructions"></textarea>
+
+    <button onclick="addRecipe()">Add Recipe</button>
+
+    <div id="recipes"></div>
+</div>
+
+<script>
+function addRecipe() {
+
+    let name = document.getElementById("name").value;
+    let ingredients = document.getElementById("ingredients").value;
+    let instructions = document.getElementById("instructions").value;
+
+    if(name === "" || ingredients === "" || instructions === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let recipe = document.createElement("div");
+    recipe.className = "recipe";
+
+    recipe.innerHTML =
+        "<h3>" + name + "</h3>" +
+        "<p><b>Ingredients:</b> " + ingredients + "</p>" +
+        "<p><b>Instructions:</b> " + instructions + "</p>";
+
+    document.getElementById("recipes").appendChild(recipe);
+
+    document.getElementById("name").value = "";
+    document.getElementById("ingredients").value = "";
+    document.getElementById("instructions").value = "";
+}
+</script>
+
+</body>
+</html>
